@@ -5,8 +5,6 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PersonaModule } from './persona/persona.module.js';
 import { RolModule } from './rol/rol.module.js';
-import { UsuarioModule } from './usuario/usuario.module.js';
-import { UsuarioRolModule } from './usuario-rol/usuario-rol.module.js';
 
 @Module({
   imports: [
@@ -29,8 +27,6 @@ import { UsuarioRolModule } from './usuario-rol/usuario-rol.module.js';
     }),
     PersonaModule,
     RolModule,
-    UsuarioModule,
-    UsuarioRolModule,
   ],
   controllers: [AppController],
   providers: [AppService],
