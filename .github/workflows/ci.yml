@@ -1,0 +1,99 @@
+# Integración continua: se ejecuta en cada push y pull request a las ramas del flujo
+# desarrollo → pruebas → master. Si algún paso falla, el cambio no debe integrarse.
+name: CI
+
+on:
+  push:
+    branches: [desarrollo, pruebas, master]
+  pull_request:
+    branches: [desarrollo, pruebas, master]
+
+jobs:
+  backend:
+    name: Backend (NestJS)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    # PostgreSQL temporal, igual al de docker-compose.yml, solo para las pruebas
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: biblioteca
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: biblioteca_db
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U biblioteca"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5434
+      DB_USERNAME: biblioteca
+      DB_PASSWORD: ci_password
+      DB_NAME: biblioteca_db
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Pruebas unitarias
+        run: npm test
+
+      # El esquema usa \restrict (psql 17), por eso se carga con el psql del contenedor
+      - name: Crear tablas desde database/01_schema.sql
+        run: docker exec -i ${{ job.services.postgres.id }} psql -v ON_ERROR_STOP=1 -U biblioteca -d biblioteca_db < ../database/01_schema.sql
+
+      - name: Pruebas e2e (API + PostgreSQL)
+        run: npm run test:e2e
+
+  frontend:
+    name: Frontend (React + Vite)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Publicar build como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist

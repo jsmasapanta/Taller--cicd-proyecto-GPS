@@ -1,6 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { HttpStatus } from '@nestjs/common';
-import { mapPgError } from './query-failed.filter.js';
+import { mapPgError, mensajePg } from './query-failed.filter.js';
+
+describe('mensajePg', () => {
+  it('traduce los mensajes de PostgreSQL', () => {
+    expect(mensajePg('23505', 'Key (id_usuario, id_rol)=(a, b) already exists.')).toBe(
+      'Ya existe un registro con el mismo valor en: id_usuario, id_rol',
+    );
+    expect(
+      mensajePg('23503', 'Key (id_persona)=(x) is not present in table "persona".'),
+    ).toBe('El registro referenciado en id_persona no existe');
+    expect(
+      mensajePg('23503', 'Key (id_rol)=(x) is still referenced from table "usuario_rol".'),
+    ).toBe('No se puede eliminar: está siendo usado en usuario_rol');
+  });
+});
 
 describe('mapPgError', () => {
   it('duplicado → 409', () => {
