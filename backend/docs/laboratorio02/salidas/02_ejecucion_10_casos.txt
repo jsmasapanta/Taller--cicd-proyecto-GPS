@@ -1,19 +1,9 @@
 
- RUN  v4.1.12 D:/Documentos nuevos/ESPE/8vo semestre/Construccion y evolución/Segundo Parcial/Taller CI-CD/backend
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js persona.service.spec.ts --verbose
 
- ✓ src/persona/persona.service.spec.ts > PersonaService > C01: crea y guarda una persona 310ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C02: propaga el error cuando save falla (identificación duplicada) 8ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C03: lista todas las personas 4ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C04: devuelve una lista vacía cuando no hay personas 6ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C05: encuentra una persona por su ID 5ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C06: rechaza un ID que no existe 4ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C07: actualiza una persona existente 14ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C08: no actualiza si la persona no existe 6ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C09: elimina una persona existente 7ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C10: no elimina si la persona no existe 19ms
-
- Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  07:26:46
-   Duration  2.44s (transform 92ms, setup 0ms, import 1.73s, tests 388ms, environment 0ms)
-
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        3.638 s, estimated 8 s
+Ran all test suites matching persona.service.spec.ts.

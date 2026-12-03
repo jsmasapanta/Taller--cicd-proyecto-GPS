@@ -1,26 +1,18 @@
 
 > backend@0.0.1 test:cov
-> vitest run --coverage persona.service.spec.ts
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage persona.service.spec.ts
 
-
- RUN  v4.1.12 D:/Documentos nuevos/ESPE/8vo semestre/Construccion y evolución/Segundo Parcial/Taller CI-CD/backend
-      Coverage enabled with v8
-
-
- Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  07:26:51
-   Duration  2.65s (transform 86ms, setup 0ms, import 1.92s, tests 316ms, environment 0ms)
-
- % Coverage report from v8
--------------------|---------|----------|---------|---------|-------------------
-File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
--------------------|---------|----------|---------|---------|-------------------
--------------------|---------|----------|---------|---------|-------------------
-
-=============================== Coverage summary ===============================
-Statements   : 100% ( 24/24 )
-Branches     : 100% ( 2/2 )
-Functions    : 100% ( 6/6 )
-Lines        : 100% ( 24/24 )
-================================================================================
+---------------------|---------|----------|---------|---------|-------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------|---------|----------|---------|---------|-------------------
+All files            |     100 |    83.33 |     100 |     100 |                   
+ persona             |     100 |    83.33 |     100 |     100 |                   
+  persona.service.ts |     100 |    83.33 |     100 |     100 | 12                
+ persona/entities    |     100 |      100 |     100 |     100 |                   
+  persona.entity.ts  |     100 |      100 |     100 |     100 |                   
+---------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        2.906 s, estimated 4 s
+Ran all test suites matching persona.service.spec.ts.
