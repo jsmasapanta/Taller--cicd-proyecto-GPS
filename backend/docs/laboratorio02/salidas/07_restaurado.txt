@@ -1,3 +1,10 @@
- ✓ src/persona/persona.service.spec.ts > PersonaService > C09: elimina una persona existente 4ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C10: no elimina si la persona no existe 3ms
-      Tests  10 passed (10)
+> git diff -- src/persona/persona.service.ts
+
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js persona.service.spec.ts --verbose
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        3.472 s, estimated 6 s
+Ran all test suites matching persona.service.spec.ts.

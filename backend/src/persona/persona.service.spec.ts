@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { jest, describe, beforeEach, it, expect } from '@jest/globals';
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
@@ -6,15 +6,18 @@ import { PersonaService } from './persona.service.js';
 import { Persona } from './entities/persona.entity.js';
 import { CreatePersonaDto } from './dto/create-persona.dto.js';
 
+// any: los métodos simulados devuelven valores directos (create) o Promises (save, find...)
+type MockFn = jest.Mock<(...args: any[]) => any>;
+
 describe('PersonaService', () => {
   let service: PersonaService;
   let repo: {
-    create: ReturnType<typeof vi.fn>;
-    save: ReturnType<typeof vi.fn>;
-    find: ReturnType<typeof vi.fn>;
-    findOneBy: ReturnType<typeof vi.fn>;
-    merge: ReturnType<typeof vi.fn>;
-    remove: ReturnType<typeof vi.fn>;
+    create: MockFn;
+    save: MockFn;
+    find: MockFn;
+    findOneBy: MockFn;
+    merge: MockFn;
+    remove: MockFn;
   };
 
   const ID = '550e8400-e29b-41d4-a716-446655440000';
@@ -41,12 +44,12 @@ describe('PersonaService', () => {
   beforeEach(async () => {
     // Mocks nuevos en cada caso para evitar contaminación entre pruebas
     repo = {
-      create: vi.fn(),
-      save: vi.fn(),
-      find: vi.fn(),
-      findOneBy: vi.fn(),
-      merge: vi.fn(),
-      remove: vi.fn(),
+      create: jest.fn(),
+      save: jest.fn(),
+      find: jest.fn(),
+      findOneBy: jest.fn(),
+      merge: jest.fn(),
+      remove: jest.fn(),
     };
 
     const module: TestingModule = await Test.createTestingModule({

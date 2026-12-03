@@ -8,12 +8,19 @@ Salidas reales de consola: [`salidas/`](salidas/)
 | Verificación | Resultado |
 |---|---|
 | Rama | `desarrollo` |
-| `scripts.test` / `scripts.test:cov` | `vitest run` / `vitest run --coverage` |
+| Runner original | **Vitest 4** (`vitest run`); Jest no estaba instalado |
 | Tipo de módulos | **ESM** (`"type": "module"`, NestJS 12 solo publica ESM) |
-| Jest instalado | No — el proyecto trae **Vitest 4** + `@vitest/coverage-v8` |
 | `docker ps` | Docker no está en ejecución → PostgreSQL apagado |
 
-La guía pide revisar CJS/ESM antes de instalar dependencias. Como NestJS 12 es solo ESM y el proyecto ya usa Vitest, se mantuvo **Vitest**, que tiene la misma API que Jest (`describe`, `it`, `expect`, `beforeEach`, `mockReturnValue`, `mockResolvedValue`, `mockRejectedValue`, `rejects.toThrow`). La única diferencia visible es `vi.fn()` en lugar de `jest.fn()`. Por eso los comandos son:
+La guía pide **Jest** y advierte revisar CJS/ESM antes de instalar dependencias. Como el proyecto es ESM, se instaló Jest configurado para ESM:
+
+```
+npm install -D jest@^30 ts-jest@^29.4 @jest/globals@^30 @types/jest@^30
+```
+
+- `jest.config.js`: `ts-jest` con `useESM: true`, `extensionsToTreatAsEsm: ['.ts']` y un `moduleNameMapper` que resuelve los imports `./archivo.js` (estilo `nodenext`) al `.ts` correspondiente.
+- Scripts: `test` y `test:cov` ejecutan `node --experimental-vm-modules node_modules/jest/bin/jest.js` (flag que Jest exige para módulos ESM).
+- Los specs importan `jest, describe, beforeEach, it, expect` desde `@jest/globals`, igual que la guía.
 
 ```
 npm test -- persona.service.spec.ts
@@ -22,7 +29,7 @@ npm run test:cov -- persona.service.spec.ts
 
 ## 1. Matriz de casos (C01–C10)
 
-Repositorio simulado: `{ create, save, find, findOneBy, merge, remove }`, todos `vi.fn()` recreados en `beforeEach`.
+Repositorio simulado: `{ create, save, find, findOneBy, merge, remove }`, todos `jest.fn()` recreados en `beforeEach`.
 ID de ejemplo: `550e8400-e29b-41d4-a716-446655440000`.
 
 | Caso | Método | Escenario | Mock | Resultado esperado | Aserciones principales |
@@ -42,7 +49,7 @@ Escenarios positivos: C01, C03, C04, C05, C07, C09. Escenarios negativos: C02, C
 
 ## 2. Ejecución de la suite
 
-`npx vitest run persona.service.spec.ts --reporter=verbose` → **10 passed (10)**, sin Docker ni PostgreSQL.
+`npm test -- persona.service.spec.ts --verbose` → **Tests: 10 passed, 10 total**, sin Docker ni PostgreSQL.
 Salida completa: [`salidas/02_ejecucion_10_casos.txt`](salidas/02_ejecucion_10_casos.txt).
 
 ## 3. Cobertura: inicial (C01, C06) vs final (C01–C10)
@@ -51,18 +58,21 @@ Datos de `persona.service.ts`:
 
 | Indicador | Inicial (C01, C06) | Final (C01–C10) |
 |---|---|---|
-| % Stmts | 46.66 % | **100 %** |
-| % Branch | 50 % (1/2) | **100 %** (2/2) |
-| % Funcs | 50 % | **100 %** |
-| % Lines | 46.66 % | **100 %** |
-| Líneas sin cubrir | 21, 29–41 | — |
+| % Stmts | 50 % | **100 %** |
+| % Branch | 66.66 % | **83.33 %** (5/6) |
+| % Funcs | 50 % (3/6) | **100 %** (6/6) |
+| % Lines | 46.66 % | **100 %** (15/15) |
+| Líneas sin cubrir | 21, 29–41 | 12 (solo rama) |
 
-Salidas: [`salidas/01_cobertura_inicial_C01_C06.txt`](salidas/01_cobertura_inicial_C01_C06.txt), [`salidas/03_cobertura_final.txt`](salidas/03_cobertura_final.txt). Reporte HTML: `coverage/index.html` (no se versiona).
+La cobertura inicial se obtuvo con el filtro `-t "C01|C06"`: se ejecutan solo esos dos casos y los otros 8 quedan como *skipped*.
+
+Salidas: [`salidas/01_cobertura_inicial_C01_C06.txt`](salidas/01_cobertura_inicial_C01_C06.txt), [`salidas/03_cobertura_final.txt`](salidas/03_cobertura_final.txt). Reporte HTML: `coverage/lcov-report/index.html` (no se versiona).
 
 **Interpretación**
-- **Inicial:** C01 recorre `create` y C06 recorre `findOne` solo por la rama `if (!persona)`. No se ejecutan `findAll` (línea 21), el `return persona` de `findOne` (línea 29), ni `update` y `remove` (líneas 32–41). La rama vale 50 % porque la decisión `if (!persona)` solo se evaluó como verdadera. Queda por debajo de la meta del 80 %.
-- **Final:** los 10 casos cubren los 5 métodos y ambos lados de `if (!persona)`: verdadero en C06/C08/C10 y falso en C05/C07/C09. Se supera la meta del 80 % en sentencias y ramas.
-- El 100 % de cobertura no garantiza que el código sea correcto: solo indica que cada línea se ejecutó. Lo que detecta los defectos son las **aserciones**, como se ve en la sección 4.
+- **Inicial:** C01 recorre `create` y C06 recorre `findOne`, pero solo por la rama `if (!persona)`. No se ejecutan `findAll` (línea 21), el `return persona` de `findOne` (línea 29), ni `update` y `remove` (líneas 32–41). Por eso las sentencias y las líneas quedan por debajo de la meta del 80 %.
+- **Final:** los 10 casos cubren los 5 métodos y los dos lados de `if (!persona)`: el verdadero en C06, C08 y C10, y el falso en C05, C07 y C09. Sentencias, funciones y líneas llegan al 100 %. Ramas llega al 83.33 %, que supera la meta del 80 %.
+- **¿Por qué la rama no llega al 100 % (línea 12)?** No es código nuestro. Con `emitDecoratorMetadata`, TypeScript genera en el constructor `typeof Repository === "undefined" ? Object : Repository` para el parámetro `@InjectRepository`. El lado `Object` solo se ejecutaría si `Repository` no existiera, cosa que nunca ocurre. El instrumentador de Jest (Istanbul) cuenta esa rama generada; Vitest (v8) no la contaba y por eso antes mostraba 100 %. Ninguna prueba del servicio puede ni debe cubrirla.
+- El 100 % de líneas no garantiza que el código sea correcto: solo dice que cada línea se ejecutó. Lo que detecta los defectos son las **aserciones**, como se ve en la sección 4.
 
 ## 4. Detección de regresiones (3 defectos controlados)
 
@@ -73,6 +83,8 @@ Cada defecto se introdujo de forma temporal en `persona.service.ts`. Después se
 | D1 (guía) | En `findOne`, `throw new NotFoundException` → `return null as unknown as Persona` | **C06, C08, C10** | C06: la promesa resolvió `null` en lugar de rechazarse. C08: `update` continuó con `null` y resolvió `undefined`. C10: `remove` continuó y devolvió el mensaje de "eliminada" para un ID inexistente. |
 | D2 | En `create`, se omite `save` y se devuelve la entidad sin persistir | **C01, C02** | C01: `save` nunca fue llamado. C02: el error de BD ya no se propaga y la promesa se resuelve. |
 | D3 | En `update`, se elimina `merge` | **C07** | `merge` no se llamó con la persona y los cambios: el registro se guardaría sin modificar. |
+
+Mensajes de Jest: D1 → `Received promise resolved instead of rejected` (C06 `null`, C08 `undefined`, C10 el mensaje de "eliminada"); D2 → `Expected: … Number of calls: 0` en `save` (C01) y promesa resuelta en lugar de rechazada (C02); D3 → `merge` con `Number of calls: 0` (C07).
 
 Respuesta a la pregunta de la guía (*¿otras pruebas podrían fallar además de C06?*): **sí**. `update` y `remove` dependen de `findOne`, por lo que el defecto D1 también rompe C08 y C10. Además, en un sistema real se borraría o actualizaría un registro inexistente sin avisar al usuario.
 
@@ -109,7 +121,7 @@ persona.service.ts supere el 80 % de sentencias y ramas.
 *Respuesta:* el spec final, con 10/10 aprobados y 100 % de cobertura.
 
 **Decisiones técnicas y correcciones**
-1. **Vitest en lugar de Jest.** La guía usa `import { jest } from '@jest/globals'`, pero el proyecto es ESM con NestJS 12 y no tiene Jest instalado. Agregar Jest a un proyecto ESM con decoradores habría exigido configurar un transformador adicional sin ningún beneficio. Se usó Vitest, ya configurado y con la misma API.
+1. **Jest en modo ESM.** La guía usa `import { jest } from '@jest/globals'`, pero el proyecto es ESM con NestJS 12 y solo traía Vitest. En lugar de convertir el proyecto a CommonJS, se configuró `ts-jest` con `useESM`, se agregó un `moduleNameMapper` para los imports `.js` y se ejecuta Node con `--experimental-vm-modules`. Además, el tipo `jest.Mock` de `@jest/globals` infiere `never` en sus parámetros, por lo que se declaró `jest.Mock<(...args: any[]) => any>` para que `mockResolvedValue` acepte las entidades.
 2. **Se agregó `merge` al mock.** La guía lista `create, save, find, findOneBy, remove`, pero `update()` llama a `personaRepository.merge(...)`. Sin `merge` en el mock, C07 falla con `merge is not a function`. La regla de usar el comportamiento real del archivo obliga a incluirlo.
 3. **Aserciones de "no llamado" en los casos negativos (C08, C10).** Comprobar solo `rejects.toThrow` no basta. Se agregó `expect(repo.save/remove).not.toHaveBeenCalled()` para garantizar que nunca se modifique un registro inexistente. Gracias a ello, el defecto D1 deja evidencia clara en C08 y C10.
 4. **Importaciones con extensión `.js`.** En ESM `nodenext`, las importaciones relativas deben terminar en `.js`. Las importaciones de la guía (`'./entities/persona.entity'`) no resolverían.

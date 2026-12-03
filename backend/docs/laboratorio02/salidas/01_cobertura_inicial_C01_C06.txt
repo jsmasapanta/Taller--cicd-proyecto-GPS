@@ -1,29 +1,18 @@
 
 > backend@0.0.1 test:cov
-> vitest run --coverage persona.service.spec.ts
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage persona.service.spec.ts -t C01|C06
 
-
- RUN  v4.1.12 D:/Documentos nuevos/ESPE/8vo semestre/Construccion y evolución/Segundo Parcial/Taller CI-CD/backend
-      Coverage enabled with v8
-
-
- Test Files  1 passed (1)
-      Tests  2 passed (2)
-   Start at  07:26:21
-   Duration  2.94s (transform 142ms, setup 0ms, import 2.07s, tests 333ms, environment 0ms)
-
- % Coverage report from v8
--------------------|---------|----------|---------|---------|-------------------
-File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
--------------------|---------|----------|---------|---------|-------------------
-All files          |   66.66 |       50 |      50 |   66.66 |                   
- persona           |   46.66 |       50 |      50 |   46.66 |                   
-  ...na.service.ts |   46.66 |       50 |      50 |   46.66 | 21,29-41          
--------------------|---------|----------|---------|---------|-------------------
-
-=============================== Coverage summary ===============================
-Statements   : 66.66% ( 16/24 )
-Branches     : 50% ( 1/2 )
-Functions    : 50% ( 3/6 )
-Lines        : 66.66% ( 16/24 )
-================================================================================
+---------------------|---------|----------|---------|---------|-------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------|---------|----------|---------|---------|-------------------
+All files            |      68 |    66.66 |      50 |   65.21 |                   
+ persona             |      50 |    66.66 |      50 |   46.66 |                   
+  persona.service.ts |      50 |    66.66 |      50 |   46.66 | 21,29-41          
+ persona/entities    |     100 |      100 |     100 |     100 |                   
+  persona.entity.ts  |     100 |      100 |     100 |     100 |                   
+---------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       8 skipped, 2 passed, 10 total
+Snapshots:   0 total
+Time:        8.298 s
+Ran all test suites matching persona.service.spec.ts with tests matching "C01|C06".

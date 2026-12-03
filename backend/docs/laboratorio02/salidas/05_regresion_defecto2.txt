@@ -12,20 +12,49 @@ index 7d68f4f..d0c0140 100644
    }
  
    findAll() {
- × src/persona/persona.service.spec.ts > PersonaService > C01: crea y guarda una persona 1199ms
-   → expected "vi.fn()" to be called with arguments: [ { …(7) } ]
- × src/persona/persona.service.spec.ts > PersonaService > C02: propaga el error cuando save falla (identificación duplicada) 39ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C03: lista todas las personas 16ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C04: devuelve una lista vacía cuando no hay personas 11ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C05: encuentra una persona por su ID 13ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C06: rechaza un ID que no existe 16ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C07: actualiza una persona existente 18ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C08: no actualiza si la persona no existe 11ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C09: elimina una persona existente 12ms
- ✓ src/persona/persona.service.spec.ts > PersonaService > C10: no elimina si la persona no existe 14ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
-AssertionError: expected "vi.fn()" to be called with arguments: [ { …(7) } ]
-AssertionError: promise resolved "{ …(7) }" instead of rejecting
-- Expected
-+ Received
-      Tests  2 failed | 8 passed (10)
+
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js persona.service.spec.ts --verbose
+
+FAIL src/persona/persona.service.spec.ts
+  ● PersonaService › C01: crea y guarda una persona
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: {"apellidos": "Pérez", "correo": "juan.perez@espe.edu.ec", "estado": true, "id_persona": "550e8400-e29b-41d4-a716-446655440000", "identificacion": "1712345678", "nombres": "Juan", "telefono": "0991234567"}
+
+    Number of calls: 0
+
+      73 |     // ASSERT
+      74 |     expect(repo.create).toHaveBeenCalledWith(dto);
+    > 75 |     expect(repo.save).toHaveBeenCalledWith(persona);
+         |                       ^
+      76 |     expect(resultado).toEqual(persona);
+      77 |   });
+      78 |
+
+      at Object.<anonymous> (persona/persona.service.spec.ts:75:23)
+
+  ● PersonaService › C02: propaga el error cuando save falla (identificación duplicada)
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"apellidos": "Pérez", "correo": "juan.perez@espe.edu.ec", "estado": true, "id_persona": "550e8400-e29b-41d4-a716-446655440000", "identificacion": "1712345678", "nombres": "Juan", "telefono": "0991234567"}
+
+      86 |
+      87 |     // ASSERT
+    > 88 |     await expect(accion).rejects.toThrow('duplicate key');
+         |           ^
+      89 |     expect(repo.create).toHaveBeenCalledWith(dto);
+      90 |     expect(repo.save).toHaveBeenCalledTimes(1);
+      91 |   });
+
+      at expect (../node_modules/expect/build/index.js:2116:15)
+      at Object.<anonymous> (persona/persona.service.spec.ts:88:11)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 8 passed, 10 total
+Snapshots:   0 total
+Time:        3.697 s, estimated 4 s
+Ran all test suites matching persona.service.spec.ts.
