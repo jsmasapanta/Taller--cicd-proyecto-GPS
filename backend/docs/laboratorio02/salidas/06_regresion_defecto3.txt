@@ -14,9 +14,21 @@ index 7d68f4f..abb3474 100644
  
 
 > backend@0.0.1 test
-> node --experimental-vm-modules node_modules/jest/bin/jest.js persona.service.spec.ts --verbose
+> node --experimental-vm-modules node_modules/jest/bin/jest.js persona.service.spec.ts
 
-FAIL src/persona/persona.service.spec.ts (5.081 s)
+FAIL src/persona/persona.service.spec.ts
+  PersonaService
+    √ C01: crea y guarda una persona (235 ms)
+    √ C02: propaga el error cuando save falla (identificación duplicada) (27 ms)
+    √ C03: lista todas las personas (3 ms)
+    √ C04: devuelve una lista vacía cuando no hay personas (3 ms)
+    √ C05: encuentra una persona por su ID (3 ms)
+    √ C06: rechaza un ID que no existe (6 ms)
+    × C07: actualiza una persona existente (4 ms)
+    √ C08: no actualiza si la persona no existe (4 ms)
+    √ C09: elimina una persona existente (4 ms)
+    √ C10: no elimina si la persona no existe (2 ms)
+
   ● PersonaService › C07: actualiza una persona existente
 
     expect(jest.fn()).toHaveBeenCalledWith(...expected)
@@ -38,5 +50,5 @@ FAIL src/persona/persona.service.spec.ts (5.081 s)
 Test Suites: 1 failed, 1 total
 Tests:       1 failed, 9 passed, 10 total
 Snapshots:   0 total
-Time:        5.691 s
+Time:        2.17 s
 Ran all test suites matching persona.service.spec.ts.

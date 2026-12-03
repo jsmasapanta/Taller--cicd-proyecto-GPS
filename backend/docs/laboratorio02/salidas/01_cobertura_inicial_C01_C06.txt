@@ -1,6 +1,19 @@
 
 > backend@0.0.1 test:cov
-> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage persona.service.spec.ts -t C01|C06
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage persona.service.spec.ts -t C0[16]
+
+PASS src/persona/persona.service.spec.ts
+  PersonaService
+    √ C01: crea y guarda una persona (239 ms)
+    √ C06: rechaza un ID que no existe (16 ms)
+    ○ skipped C02: propaga el error cuando save falla (identificación duplicada)
+    ○ skipped C03: lista todas las personas
+    ○ skipped C04: devuelve una lista vacía cuando no hay personas
+    ○ skipped C05: encuentra una persona por su ID
+    ○ skipped C07: actualiza una persona existente
+    ○ skipped C08: no actualiza si la persona no existe
+    ○ skipped C09: elimina una persona existente
+    ○ skipped C10: no elimina si la persona no existe
 
 ---------------------|---------|----------|---------|---------|-------------------
 File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
@@ -14,5 +27,5 @@ All files            |      68 |    66.66 |      50 |   65.21 |
 Test Suites: 1 passed, 1 total
 Tests:       8 skipped, 2 passed, 10 total
 Snapshots:   0 total
-Time:        8.298 s
-Ran all test suites matching persona.service.spec.ts with tests matching "C01|C06".
+Time:        2.104 s
+Ran all test suites matching persona.service.spec.ts with tests matching "C0[16]".

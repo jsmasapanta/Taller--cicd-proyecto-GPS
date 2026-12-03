@@ -49,7 +49,7 @@ Escenarios positivos: C01, C03, C04, C05, C07, C09. Escenarios negativos: C02, C
 
 ## 2. Ejecución de la suite
 
-`npm test -- persona.service.spec.ts --verbose` → **Tests: 10 passed, 10 total**, sin Docker ni PostgreSQL.
+`npm test -- persona.service.spec.ts` → **Tests: 10 passed, 10 total**, sin Docker ni PostgreSQL.
 Salida completa: [`salidas/02_ejecucion_10_casos.txt`](salidas/02_ejecucion_10_casos.txt).
 
 ## 3. Cobertura: inicial (C01, C06) vs final (C01–C10)
@@ -64,7 +64,7 @@ Datos de `persona.service.ts`:
 | % Lines | 46.66 % | **100 %** (15/15) |
 | Líneas sin cubrir | 21, 29–41 | 12 (solo rama) |
 
-La cobertura inicial se obtuvo con el filtro `-t "C01|C06"`: se ejecutan solo esos dos casos y los otros 8 quedan como *skipped*.
+La cobertura inicial se obtuvo con el filtro `-t "C0[16]"` (equivale a C01 o C06; se evita `|` porque `cmd` lo interpreta como tubería): se ejecutan solo esos dos casos y los otros 8 quedan como *skipped*.
 
 Salidas: [`salidas/01_cobertura_inicial_C01_C06.txt`](salidas/01_cobertura_inicial_C01_C06.txt), [`salidas/03_cobertura_final.txt`](salidas/03_cobertura_final.txt). Reporte HTML: `coverage/lcov-report/index.html` (no se versiona).
 
