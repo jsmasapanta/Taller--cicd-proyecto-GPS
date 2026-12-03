@@ -1,0 +1,26 @@
+
+> backend@0.0.1 test:cov
+> vitest run --coverage persona.service.spec.ts
+
+
+ RUN  v4.1.12 D:/Documentos nuevos/ESPE/8vo semestre/Construccion y evolución/Segundo Parcial/Taller CI-CD/backend
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  07:26:51
+   Duration  2.65s (transform 86ms, setup 0ms, import 1.92s, tests 316ms, environment 0ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 24/24 )
+Branches     : 100% ( 2/2 )
+Functions    : 100% ( 6/6 )
+Lines        : 100% ( 24/24 )
+================================================================================

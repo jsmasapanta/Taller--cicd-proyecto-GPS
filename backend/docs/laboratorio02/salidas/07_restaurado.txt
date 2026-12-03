@@ -1,0 +1,3 @@
+ ✓ src/persona/persona.service.spec.ts > PersonaService > C09: elimina una persona existente 4ms
+ ✓ src/persona/persona.service.spec.ts > PersonaService > C10: no elimina si la persona no existe 3ms
+      Tests  10 passed (10)
