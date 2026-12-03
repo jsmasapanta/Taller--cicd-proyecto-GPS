@@ -12,5 +12,7 @@ export default {
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
   testEnvironment: 'node',
+  // Explícito: sin esto, en algunos entornos Jest solo muestra el resumen y no la lista de casos
+  reporters: ['default'],
   coverageDirectory: '../coverage',
 };
