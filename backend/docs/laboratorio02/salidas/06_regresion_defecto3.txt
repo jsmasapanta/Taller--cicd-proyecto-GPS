@@ -1,0 +1,54 @@
+### DEFECTO 3
+diff --git a/backend/src/persona/persona.service.ts b/backend/src/persona/persona.service.ts
+index 7d68f4f..abb3474 100644
+--- a/backend/src/persona/persona.service.ts
++++ b/backend/src/persona/persona.service.ts
+@@ -31,7 +31,7 @@ export class PersonaService {
+ 
+   async update(id: string, updatePersonaDto: UpdatePersonaDto) {
+     const persona = await this.findOne(id);
+-    this.personaRepository.merge(persona, updatePersonaDto);
++    // DEFECTO 3: se omite merge, los cambios no se aplican
+     return this.personaRepository.save(persona);
+   }
+ 
+
+> backend@0.0.1 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js persona.service.spec.ts
+
+FAIL src/persona/persona.service.spec.ts
+  PersonaService
+    √ C01: crea y guarda una persona (235 ms)
+    √ C02: propaga el error cuando save falla (identificación duplicada) (27 ms)
+    √ C03: lista todas las personas (3 ms)
+    √ C04: devuelve una lista vacía cuando no hay personas (3 ms)
+    √ C05: encuentra una persona por su ID (3 ms)
+    √ C06: rechaza un ID que no existe (6 ms)
+    × C07: actualiza una persona existente (4 ms)
+    √ C08: no actualiza si la persona no existe (4 ms)
+    √ C09: elimina una persona existente (4 ms)
+    √ C10: no elimina si la persona no existe (2 ms)
+
+  ● PersonaService › C07: actualiza una persona existente
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: ObjectContaining {"id_persona": "550e8400-e29b-41d4-a716-446655440000"}, {"correo": "nuevo@espe.edu.ec"}
+
+    Number of calls: 0
+
+      153 |     // ASSERT
+      154 |     expect(repo.findOneBy).toHaveBeenCalledWith({ id_persona: ID });
+    > 155 |     expect(repo.merge).toHaveBeenCalledWith(expect.objectContaining({ id_persona: ID }), cambios);
+          |                        ^
+      156 |     expect(repo.save).toHaveBeenCalledTimes(1);
+      157 |     expect(resultado).toEqual(actualizada);
+      158 |   });
+
+      at Object.<anonymous> (persona/persona.service.spec.ts:155:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 9 passed, 10 total
+Snapshots:   0 total
+Time:        2.17 s
+Ran all test suites matching persona.service.spec.ts.
