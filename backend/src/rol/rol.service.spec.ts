@@ -107,7 +107,7 @@ describe('RolService', () => {
 
     // ASSERT
     expect(repo.findOneBy).toHaveBeenCalledWith({ id_rol: ID });
-    expect(resultado).toEqual({ ...rol, nombre: 'INVITADO' }); // FALLO CONTROLADO (temporal)
+    expect(resultado).toEqual(rol);
   });
 
   it('R06: rechaza un ID que no existe', async () => {
