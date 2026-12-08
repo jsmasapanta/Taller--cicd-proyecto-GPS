@@ -126,7 +126,7 @@ describe('PersonaService', () => {
 
     // ASSERT
     expect(repo.findOneBy).toHaveBeenCalledWith({ id_persona: ID });
-    expect(resultado).toEqual({ ...persona, nombres: 'Pedro' }); // FALLO CONTROLADO (temporal)
+    expect(resultado).toEqual(persona);
   });
 
   it('C06: rechaza un ID que no existe', async () => {
