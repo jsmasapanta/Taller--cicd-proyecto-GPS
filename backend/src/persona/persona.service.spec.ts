@@ -6,17 +6,18 @@ import { PersonaService } from './persona.service.js';
 import { Persona } from './entities/persona.entity.js';
 import { CreatePersonaDto } from './dto/create-persona.dto.js';
 
-// any: los métodos simulados devuelven valores directos (create) o Promises (save, find...)
-type MockFn = jest.Mock<(...args: any[]) => any>;
+// create devuelve un valor directo; save, find... devuelven Promises
+type MockFn = jest.Mock<(...args: unknown[]) => Promise<unknown>>;
+type MockSyncFn = jest.Mock<(...args: unknown[]) => unknown>;
 
 describe('PersonaService', () => {
   let service: PersonaService;
   let repo: {
-    create: MockFn;
+    create: MockSyncFn;
     save: MockFn;
     find: MockFn;
     findOneBy: MockFn;
-    merge: MockFn;
+    merge: MockSyncFn;
     remove: MockFn;
   };
 
