@@ -1,3 +1,10 @@
 .env
 node_modules/
 dist/
+
+# Herramientas de asistentes (no versionar)
+.claude/
+.agents/
+AGENTS.md
+CLAUDE.md
+Capturas_Laboratorio0*/
